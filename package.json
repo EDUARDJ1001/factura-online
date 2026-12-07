@@ -18,6 +18,7 @@
     "seed:test": "npm run seed:test --workspace backend",
     "verificar": "npm run verificar --workspace backend --",
     "db:actualizar": "npm run db:actualizar --workspace backend --",
+    "db:logos-a-base": "npm run db:logos-a-base --workspace backend --",
     "db:script-sqlserver": "npm run db:script-sqlserver --workspace backend --",
     "db:esquema": "npm run db:esquema --workspace backend",
     "db:regenerar": "npm run db:regenerar --workspace backend"

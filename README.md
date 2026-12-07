@@ -42,6 +42,26 @@ Se crean **dos proyectos de Vercel apuntando al mismo repositorio**: uno para el
    En Vercel las migraciones **no** se aplican solas (varias instancias podrían intentarlo a la vez).
    También se pueden aplicar desde **Sistema > Base de datos** con un usuario SUPERADMIN.
 
+### Logos de una base existente
+
+La versión en línea no puede leer archivos del servidor local, así que el logo y el favicon de cada empresa
+(tabla `companies`, columnas `logo_url` y `favicon_url`) deben estar guardados dentro de la base, como los
+guarda la ficha de la empresa al subir una imagen. Si en la base hay rutas del servidor (`C:\...\logo.png`,
+`/branding/...` o `http://IP-DEL-SERVIDOR/...`), pásalas a la base desde la PC donde están los archivos, con
+el `.env` apuntando a esa base:
+
+```powershell
+npm run db:logos-a-base
+```
+
+```powershell
+npm run db:logos-a-base -- --aplicar
+```
+
+El primero solo muestra qué haría; el segundo guarda los cambios. Con `-- --carpeta D:\logos` busca además en
+esa carpeta. Las imágenes que pasan del límite (logo 800 KB, favicon 300 KB) se achican; los `.ico` y los
+archivos que no encuentra quedan igual y se suben a mano desde la ficha de la empresa.
+
 ### 2. Proyecto del backend
 
 En Vercel: **Add New > Project**, importa el repositorio y configura:

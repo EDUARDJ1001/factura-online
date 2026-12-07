@@ -23,6 +23,7 @@
     "test:validaciones": "tsx scripts/validation-test.ts",
     "verificar": "tsx scripts/verificar.ts",
     "db:actualizar": "tsx scripts/actualizar-base.ts",
+    "db:logos-a-base": "tsx scripts/logos-a-base.ts",
     "db:prueba-actualizaciones": "tsx scripts/migration-safety-test.ts",
     "vercel-build": "node scripts/vercel-build.mjs"
   },
