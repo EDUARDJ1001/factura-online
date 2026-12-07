@@ -1,0 +1,40 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+!.env.verificar.example
+.env.local
+.next
+coverage
+*.log
+apps/backend/dist
+apps/frontend/.next
+apps/frontend/.next-dev
+apps/frontend/out
+apps/frontend/android/app/build
+apps/frontend/android/app/src/main/assets/public
+.android-sdk
+.claude
+.tmp/
+ca.pem
+certs/
+apps/print-agent/dist-exe
+apps/backend/dist-exe
+instaladores/
+
+# Datos reales para importar a mano (RTN, contraseñas cifradas): nunca subir
+datos-importacion/
+
+# Caché de TypeScript (se regenera en cada compilación)
+*.tsbuildinfo
+
+# Licencia del modo desarrollo (la crea el programa en la carpeta del backend)
+apps/backend/equipo.dat
+apps/backend/equipo.idx
+
+# Vercel: copias de las migraciones dentro del backend (las hace npm run vercel-build)
+apps/backend/migrations/
+apps/backend/migrations-mssql/
+apps/backend/public/
+.vercel

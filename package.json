@@ -1,0 +1,25 @@
+{
+  "name": "facturacion-online",
+  "version": "1.4.2",
+  "private": true,
+  "description": "Sistema web de facturacion multiempresa (version en linea para Vercel, sin licencias)",
+  "license": "ISC",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "start:backend": "npm run start --workspace backend",
+    "start:frontend": "npm run start --workspace frontend",
+    "db:migrate": "npm run db:actualizar --workspace backend --",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "seed": "npm run seed --workspace backend",
+    "seed:test": "npm run seed:test --workspace backend",
+    "verificar": "npm run verificar --workspace backend --",
+    "db:actualizar": "npm run db:actualizar --workspace backend --",
+    "db:script-sqlserver": "npm run db:script-sqlserver --workspace backend --",
+    "db:esquema": "npm run db:esquema --workspace backend",
+    "db:regenerar": "npm run db:regenerar --workspace backend"
+  }
+}
