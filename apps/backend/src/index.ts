@@ -1,17 +1,19 @@
 /**
- * Entrada del backend en Vercel: toda la API Express corre como una sola función.
- * vercel.json envía todas las rutas aquí.
+ * Entrada del backend en Vercel (servicio "backend" de vercel.json en la raíz).
+ * Vercel recibe la app Express exportada por defecto y la corre como función; las
+ * rutas llegan con su prefijo /api, igual que en local. Para desarrollo local se usa
+ * server.ts, que sí abre un puerto.
  *
  * En Vercel no hay un servidor encendido todo el tiempo: cada instancia revisa la
- * versión de la base una vez al arrancar (y otra vez cada pocos minutos mientras siga
- * viva). Las migraciones NO se aplican desde aquí: se aplican con
+ * versión de la base al arrancar (y otra vez cada pocos minutos mientras siga viva).
+ * Las migraciones NO se aplican desde aquí: se aplican con
  * `npm run db:actualizar -- --aplicar` o desde Sistema > Base de datos.
  */
-import type { IncomingMessage, ServerResponse } from "http";
+import express from "express";
 
-import { app } from "../src/app";
-import { isDbConfigured } from "../src/config/db";
-import { checkSchema } from "../src/modules/system/migrations.service";
+import { app } from "./app";
+import { isDbConfigured } from "./config/db";
+import { checkSchema } from "./modules/system/migrations.service";
 
 const SCHEMA_RECHECK_MS = 5 * 60_000;
 
@@ -39,7 +41,11 @@ function ensureSchemaChecked() {
   return checked ? Promise.resolve() : (checking ?? Promise.resolve());
 }
 
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  await ensureSchemaChecked();
-  return app(req as Parameters<typeof app>[0], res as Parameters<typeof app>[1]);
-}
+const server = express();
+server.disable("x-powered-by");
+server.use((_req, _res, next) => {
+  void ensureSchemaChecked().then(() => next());
+});
+server.use(app);
+
+export default server;

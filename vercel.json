@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "apps/backend",
+      "framework": "express",
+      "entrypoint": "src/index.ts",
+      "buildCommand": "npm run vercel-build",
+      "functions": {
+        "src/index.ts": {
+          "includeFiles": "{migrations,migrations-mssql,assets}/**",
+          "maxDuration": 60
+        }
+      }
+    },
+    "frontend": {
+      "root": "apps/frontend",
+      "framework": "nextjs"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": { "service": "backend" } },
+    { "source": "/:path*", "destination": { "service": "frontend" } }
+  ]
+}

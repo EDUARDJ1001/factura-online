@@ -101,6 +101,7 @@ export function migrationsDir(client: DbClient = currentDbSettings().client) {
     // Copia dentro de apps/backend (la hace `npm run vercel-build` para la función de Vercel).
     path.resolve(__dirname, "../../..", folder),
     path.resolve(process.cwd(), folder),
+    path.resolve(process.cwd(), "apps/backend", folder),
     path.resolve(process.cwd(), "../..", folder)
   ];
   return candidates.find((candidate) => fs.existsSync(candidate) && path.basename(candidate) === folder) ?? null;

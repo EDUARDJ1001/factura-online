@@ -1,4 +1,4 @@
-// Servidor para desarrollo local (npm run dev). En Vercel la entrada es api/index.ts.
+// Servidor para desarrollo local (npm run dev). En Vercel la entrada es src/index.ts.
 import { isDbConfigured, pingDatabase } from "./config/db";
 import { env } from "./config/env";
 import { app } from "./app";
