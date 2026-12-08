@@ -5,9 +5,15 @@ import { cashContextFromRequest } from "../caja/caja.context";
 import { auditService } from "../audit/audit.service";
 import { companiesService } from "../companies/companies.service";
 import { settingsService } from "../settings/settings.service";
+import { inlineCompanyLogo } from "./invoice-assets";
 import { renderInvoiceHtml } from "./invoice-renderer";
 import { writeInvoicePdf, writeInvoiceTicketPdf } from "./invoice-pdf";
 import { invoicesService } from "./invoices.service";
+
+/** El logo descargado (URL) o leído (archivo local) para que salga en el PDF y la impresión. */
+async function withInlineLogo<T extends { companyLogoUrl: string | null }>(invoice: T): Promise<T> {
+  return { ...invoice, companyLogoUrl: await inlineCompanyLogo(invoice.companyLogoUrl) };
+}
 
 export class InvoicesController {
   async list(req: Request, res: Response) {
@@ -62,7 +68,7 @@ export class InvoicesController {
   }
 
   async print(req: Request, res: Response) {
-    const invoice = await invoicesService.getInvoiceDetail(req.activeCompany!.id, Number(req.params.id));
+    const invoice = await withInlineLogo(await invoicesService.getInvoiceDetail(req.activeCompany!.id, Number(req.params.id)));
 
     const { footerBrands } = await companiesService.documentBranding(req.activeCompany!.id);
 
@@ -71,7 +77,7 @@ export class InvoicesController {
   }
 
   async pdf(req: Request, res: Response) {
-    const invoice = await invoicesService.getInvoiceDetail(req.activeCompany!.id, Number(req.params.id));
+    const invoice = await withInlineLogo(await invoicesService.getInvoiceDetail(req.activeCompany!.id, Number(req.params.id)));
 
     if (req.query.format === "ticket") {
       writeInvoiceTicketPdf(invoice, res);
